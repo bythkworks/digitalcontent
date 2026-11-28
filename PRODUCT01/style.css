@@ -763,3 +763,10 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 @keyframes shine2{to{background-position:50vw 0}}
 @keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
 @media (max-width:640px){#introLines p.chipline{font-size:clamp(34px,10vw,46px)}}
+/* quote: two separate beats, nothing shown ahead of time */
+.scrub{display:grid;place-items:center}
+.scrub .q1,.scrub .q2{grid-area:1/1;text-align:center}
+.scrub .q1{font-size:clamp(34px,4.6vw,68px);font-weight:700;opacity:calc(var(--l,0) * (1 - var(--o,0)));filter:blur(calc((1 - var(--l,0)) * 12px + var(--o,0) * 10px));transform:translateY(calc((1 - var(--l,0)) * 22px - var(--o,0) * 26px))}
+.scrub .q2{opacity:var(--l,0);filter:blur(calc((1 - var(--l,0)) * 14px));transform:translateY(calc((1 - var(--l,0)) * 26px)) scale(calc(.96 + var(--l,0) * .04))}
+.stage.inv .scrub .q1{color:rgba(255,255,255,.62)}.stage.inv .scrub .q2{color:#fff}
+.scrub .q2 em{opacity:1}
