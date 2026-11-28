@@ -773,3 +773,7 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 /* name reveal: text only, no glass box */
 .nr-glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;overflow:visible;transform:translateY(calc((1 - var(--in,0))*30px))}
 .nr-glass::before{display:none}
+/* name reveal v3: heavier, gradient only, more saturated */
+.nr-name{background:linear-gradient(120deg,#4FB0EC 0%,#8A7FF7 30%,#EC6CC6 60%,#FF9A5C 85%,#4FB0EC 100%);background-size:260% 100%;background-position:calc((var(--mx,.5)*.6 + var(--q,0)*.4)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.016em transparent;paint-order:stroke fill;filter:blur(calc((1 - var(--in,0))*16px));letter-spacing:-.02em}
+.nr-name::after{display:none}
