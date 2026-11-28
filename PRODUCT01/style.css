@@ -770,3 +770,6 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 .scrub .q2{opacity:var(--l,0);filter:blur(calc((1 - var(--l,0)) * 14px));transform:translateY(calc((1 - var(--l,0)) * 26px)) scale(calc(.96 + var(--l,0) * .04))}
 .stage.inv .scrub .q1{color:rgba(255,255,255,.62)}.stage.inv .scrub .q2{color:#fff}
 .scrub .q2 em{opacity:1}
+/* name reveal: text only, no glass box */
+.nr-glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;overflow:visible;transform:translateY(calc((1 - var(--in,0))*30px))}
+.nr-glass::before{display:none}
