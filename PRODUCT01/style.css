@@ -777,3 +777,10 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 .nr-name{background:linear-gradient(120deg,#4FB0EC 0%,#8A7FF7 30%,#EC6CC6 60%,#FF9A5C 85%,#4FB0EC 100%);background-size:260% 100%;background-position:calc((var(--mx,.5)*.6 + var(--q,0)*.4)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-stroke:.016em transparent;paint-order:stroke fill;filter:blur(calc((1 - var(--in,0))*16px));letter-spacing:-.02em}
 .nr-name::after{display:none}
+/* episode notifications: larger, easier to read */
+.notes{width:min(400px,36vw);gap:10px}
+.note{gap:12px;padding:14px 16px;border-radius:18px;font-size:15.5px;line-height:1.4;font-weight:500;background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.note i{width:9px;height:36px}
+.note b{font-size:13px;margin-bottom:2px}
+@media (max-width:760px){.notes{width:auto}.note{padding:10px 12px;font-size:13px}.note b{font-size:11px}.note i{height:28px}}
+.narr,#narr{word-break:keep-all;text-wrap:balance}@media (min-width:761px){.notes{right:clamp(40px,5vw,84px)}}
