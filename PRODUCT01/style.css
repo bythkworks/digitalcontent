@@ -826,3 +826,10 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
   78%{transform:translateY(1px) scale(1.006);letter-spacing:-.016em}
   100%{opacity:1;transform:none;letter-spacing:-.02em;filter:blur(0)}}
 @keyframes nrSpace{0%{opacity:0;letter-spacing:1.1em;filter:blur(6px)}100%{opacity:1;letter-spacing:.5em;filter:blur(0)}}
+/* name reveal v5: calmer colours, text fades with entry */
+.nreveal .nr-glass{opacity:var(--in,0)}
+.nr-name{background-image:linear-gradient(120deg,#78AFD6 0%,#9B95E2 30%,#D18DC6 60%,#E9A988 85%,#78AFD6 100%)}
+.nreveal::before{content:"";position:absolute;left:0;right:0;top:0;height:85%;z-index:0;pointer-events:none;opacity:var(--dusk,0);
+  background:linear-gradient(180deg,#1c1834 0%,rgba(46,36,72,.85) 22%,rgba(110,92,140,.45) 52%,rgba(180,170,210,0) 100%)}
+.nreveal .nr-glass{z-index:1}
+.nreveal .nr-bg{z-index:0}.nreveal::before{z-index:1}.nreveal .nr-glass{z-index:2}
