@@ -811,3 +811,18 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 .vtools input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,1);box-shadow:0 2px 8px rgba(138,127,247,.45),inset 0 -2px 4px rgba(184,182,229,.5);cursor:pointer}
 .vtools input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(138,127,247,.45)}
 @media (max-width:760px){.stage:has(.vtools.on) #structLines{bottom:calc(15vh + 120px)}}
+/* name reveal v4: fluid background + soft, chewy entrance */
+.nr-bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.nreveal.has-gl .nr-orb{display:none}
+.nreveal .nr-so,.nreveal .nr-name,.nreveal .nr-en,.nreveal .nr-ety,.nreveal .nr-tag{opacity:0;transform:none;filter:none}
+.nreveal.nrplay .nr-so{animation:nrUp 1.1s cubic-bezier(.22,1,.36,1) .05s both}
+.nreveal.nrplay .nr-name{animation:nrName 1.7s cubic-bezier(.22,1,.36,1) .25s both}
+.nreveal.nrplay .nr-en{animation:nrSpace 1.4s cubic-bezier(.22,1,.36,1) .85s both}
+.nreveal.nrplay .nr-ety{animation:nrUp 1.1s cubic-bezier(.22,1,.36,1) 1.05s both}
+.nreveal.nrplay .nr-tag{animation:nrUp 1.2s cubic-bezier(.22,1,.36,1) 1.25s both}
+@keyframes nrUp{0%{opacity:0;transform:translateY(18px);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nrName{0%{opacity:0;transform:translateY(26px) scale(1.2);letter-spacing:.16em;filter:blur(22px)}
+  55%{opacity:1;transform:translateY(-3px) scale(.982);letter-spacing:-.04em;filter:blur(0)}
+  78%{transform:translateY(1px) scale(1.006);letter-spacing:-.016em}
+  100%{opacity:1;transform:none;letter-spacing:-.02em;filter:blur(0)}}
+@keyframes nrSpace{0%{opacity:0;letter-spacing:1.1em;filter:blur(6px)}100%{opacity:1;letter-spacing:.5em;filter:blur(0)}}
