@@ -795,3 +795,19 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 .nr-ety i{font-style:normal;color:var(--ink3);margin:0 .15em}
 .nr-tag{position:relative;margin-top:clamp(10px,1.2vw,16px);font:700 clamp(17px,1.7vw,24px)/1.3 var(--font);color:var(--ink);letter-spacing:-.01em;word-break:keep-all;
   opacity:calc(var(--in,0) * var(--in,0) * var(--in,0));transform:translateY(calc((1 - var(--in,0))*14px))}
+/* structure toolbar: more breathing room + glass */
+#structLines{transition:bottom .6s var(--ease)}
+.stage:has(.vtools.on) #structLines{bottom:calc(15vh + 64px)}
+.vtools{gap:10px}
+.vtools .seg{position:relative;padding:6px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 55%,rgba(255,255,255,.4));
+  -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 10px 30px rgba(138,127,247,.16),0 2px 8px rgba(60,50,110,.06)}
+.vtools .seg::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#9CC8E2,#B8B6E5,#E8B0DD,#F8CAA7);opacity:.55;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.vtools button{border-radius:14px;padding:8px 14px;transition:background .3s,color .3s,box-shadow .3s}
+.vtools button:hover{background:rgba(255,255,255,.55)}
+.vtools button.on{background:linear-gradient(120deg,#7FB6DA,#A9A5EC 40%,#E29BD4 75%,#F6B98E);color:#fff;box-shadow:0 4px 14px rgba(169,165,236,.5),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 2px rgba(80,60,140,.25)}
+.vtools input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#9CC8E2,#B8B6E5,#E8B0DD,#F8CAA7);box-shadow:inset 0 1px 2px rgba(60,50,110,.15)}
+.vtools input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,1);box-shadow:0 2px 8px rgba(138,127,247,.45),inset 0 -2px 4px rgba(184,182,229,.5);cursor:pointer}
+.vtools input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(138,127,247,.45)}
+@media (max-width:760px){.stage:has(.vtools.on) #structLines{bottom:calc(15vh + 120px)}}
