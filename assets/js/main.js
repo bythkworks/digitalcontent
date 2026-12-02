@@ -127,7 +127,7 @@ const PRODUCTS=[
   url:'PRODUCT01/index.html'},   // 개인 제품 페이지 (PRODUCT01/ 폴더)
  {n:2,name:'PATH GUARD',model:'PATHGUARD',place:'광장',cat:'space',kind:'light',at:[520,471,4],one:'필요한 순간, 길을 열다',
   url:'PRODUCT02/index.html'},   // 개인 제품 페이지 (PRODUCT02/ 폴더)
- {n:3,name:'FLOWAY',model:'FLOWAY',place:'운동장',cat:'operator',kind:'pod',at:[646,338,0],one:'공연 도중, 나갈 길이 필요할 때.',
+ {n:3,name:'WAYVE',model:'WAYVE',place:'운동장',cat:'operator',kind:'pod',at:[646,338,0],one:'공연 도중, 나갈 길이 필요할 때.',
   url:'PRODUCT03/index.html'}
 ].map(p=>Object.assign({one:'한 줄 소개 — '+TBD,problem:TBD,points:[TBD,TBD,TBD],
   steps:[['단계 1',TBD],['단계 2',TBD],['단계 3',TBD],['단계 4',TBD]],sda:[TBD,TBD,TBD],
@@ -507,7 +507,7 @@ const MESH=[
   ()=>{const s=.85,V=[];for(const z of[-s,s])for(const y of[-s,s])for(const x of[-s,s])V.push([x,y,z]);
     return meshFlat(V,[[0,2,3,1],[4,5,7,6],[0,1,5,4],[2,6,7,3],[0,4,6,2],[1,3,7,5]])}];
 const STAGE_SLOTS=[[606,246,30],[626,246,36],[646,246,30]];
-const ITEM_CFG={KNOBLE:{s:4.6,tilt:1.0},PATHGUARD:{s:6.2,tilt:.12},FLOWAY:{s:6.2,tilt:.25}};
+const ITEM_CFG={KNOBLE:{s:4.6,tilt:1.0},PATHGUARD:{s:6.2,tilt:.12},WAYVE:{s:6.2,tilt:.25}};
 const ITEM_COL=[[[.61,.78,.89],[.86,.71,.88]],[[.72,.71,.93],[.98,.76,.86]],[[.98,.82,.70],[.76,.74,.95]]];
 (function initFP(){
   if(!MGL)return; const g=MGL.g;
@@ -571,9 +571,9 @@ gl_FragColor=vec4(min(c,1.),1.);}`;
     if(R()<.32){const side=R()<.5?-1:1;prism([b[0]+side*.95*hgt,b[1],b[2]],inf,.28,.24,4.2*hgt,7.6*hgt,4,2);
       if(R()<.6){const z=7.7*hgt;[[-.35,0,z],[.35,0,z],[.35,0,z+.75],[-.35,0,z],[.35,0,z+.75],[-.35,0,z+.75]].forEach(o=>push([b[0]+side*.95*hgt,b[1]-.3,b[2]],o,[inf[0],inf[1],inf[2],3]))}}
   }
-  // a few visitors around KNOBLE (entrance) and FLOWAY (playground): shows the products are for people. inf.z=-1 → always shown
+  // a few visitors around KNOBLE (entrance) and WAYVE (playground): shows the products are for people. inf.z=-1 → always shown
   const person=(x,y,z,k)=>{const b=[x,y,z],hgt=.95+R()*.15,inf=[R(),k/8+.01,-1,0];prism(b,inf,.78*hgt,.9*hgt,0,4.9*hgt,6,0);head(b,inf,5.75*hgt,.72*hgt)};
-  [['KNOBLE',[[-7,4],[8,6],[-3,-8],[11,-5],[2,12]]],['FLOWAY',[[-8,3],[7,7],[-2,-9],[10,-4],[-12,-6],[4,13]]]].forEach(([m,offs])=>{
+  [['KNOBLE',[[-7,4],[8,6],[-3,-8],[11,-5],[2,12]]],['WAYVE',[[-8,3],[7,7],[-2,-9],[10,-4],[-12,-6],[4,13]]]].forEach(([m,offs])=>{
     const pr=PRODUCTS.find(p=>p.model===m); if(!pr)return; offs.forEach(([dx,dy],i)=>person(pr.at[0]+dx,pr.at[1]+dy,pr.at[2],(i*3)%8))});
   const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(D),g.STATIC_DRAW);
   FP.crowd={p,buf,n:D.length/10,u:Object.fromEntries(['uM','uT','uC','uN','uL','uH'].map(k=>[k,g.getUniformLocation(p,k)])),a:['aB','aO','aI'].map(k=>g.getAttribLocation(p,k))};
