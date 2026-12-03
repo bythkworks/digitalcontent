@@ -1136,6 +1136,8 @@ const fpRouteSvg=$('.fp-route',mstage), fpRoute=$('.fp-route path',mstage);
 mstage.insertAdjacentHTML('beforeend',PRODUCTS.map(p=>`<button class="fp-tag" data-n="${p.n}" aria-label="${p.n}번 ${p.name} 소개 열기"><b>0${p.n}</b><span>${p.name}</span></button>`).join(''));
 const fpTags=$$('.fp-tag',mstage);
 const pjMapHead=document.createElement('div');pjMapHead.className='pj-maphead';pjMapHead.innerHTML='<span>MAP · 한눈에 보기</span><b>축제 곳곳의 세 가지 제품</b><em>제품에 마우스를 올려 보세요</em>';mstage.appendChild(pjMapHead);
+/* 터치에는 마우스 오버가 없으므로 안내 문구를 바꿉니다 */
+if(matchMedia('(hover:none)').matches){const mhe=pjMapHead.querySelector('em');if(mhe)mhe.textContent='제품을 눌러 보세요'}
 const pCard=document.createElement('div');pCard.className='p-card';pCard.setAttribute('aria-hidden','true');
 pCard.innerHTML='<div class="pc-txt"><span class="pc-k"></span><b class="pc-n"></b><p class="pc-o"></p></div><div class="pc-stage"></div><i class="pc-click">CLICK</i>';mstage.appendChild(pCard);
 const pcStage=pCard.querySelector('.pc-stage'), pcClick=pCard.querySelector('.pc-click');
@@ -1195,7 +1197,9 @@ function renderProjects(p){
   pjTour.style.filter='none'; pjTour.classList.toggle('live',vis>.6); pjTourActive=vis>.3;
   pjHead.style.opacity=(1-eIO(range(p,.05,.12))).toFixed(3); pjHead.style.pointerEvents='none';
   fpHint.style.opacity=(eOut(range(p,.18,.24))*(1-range(p,.95,.97))).toFixed(3);
-  pjMapHead.style.opacity=eIO(range(FP.fo||0,.65,1)).toFixed(3);
+  /* 지도가 자리를 잡기 한참 전부터 떠오르게 (전: .65~1 → 후: .26~.58) */
+  pjMapHead.style.opacity=eIO(range(FP.fo||0,.26,.58)).toFixed(3);
+  pjMapHead.classList.toggle('on',(FP.fo||0)>.28);
 }
 ptGo.addEventListener('click',()=>fpOpen(+ptGo.dataset.n));
 // look around: drag sideways (touch keeps vertical scrolling)
@@ -1216,8 +1220,12 @@ function fpOverview(){const a=MGL.w/Math.max(1,MGL.h), mob=a<.9, fv=mob?30:16, t
   return {c,fv,e:[c[0]+Math.sin(r)*Math.cos(el)*D,c[1]+Math.cos(r)*Math.cos(el)*D,Math.sin(el)*D]}}
 function tickFP(now){
   const r=pjSticky.getBoundingClientRect(); if(r.bottom<0||r.top>VH||!MGL)return;
-  const p=pj.p, mob=VW<700, k0=eIO(range(p,.07,PJ_KN[0])), fo=(()=>{const dt=Math.min(.05,(now-(FP.foTs||now))/1000);FP.foTs=now;const tg=p>.963?1:0;   // fly-up to the final map plays on a clock (~2.6s), not on scroll
-      FP.foL=Math.max(0,Math.min(1,(FP.foL||0)+(tg?1:-1)*dt/2.6));const x=FP.foL;return x*x*x*(x*(x*6-15)+10)})(), k=k0*(1-fo); FP.kw=k; FP.fo=fo;
+  const p=pj.p, mob=VW<700, k0=eIO(range(p,.07,PJ_KN[0])), fo=(()=>{const dt=Math.min(.05,(now-(FP.foTs||now))/1000);FP.foTs=now;
+      // p 는 1 에 천천히 수렴해서 .963 을 넘기기까지 약 5초가 걸립니다.
+      // 스크롤이 실제로 섹션 끝에 닿으면 기다리지 않고 바로 올라갑니다.
+      const tg=(p>.963||progressOf(pj.el)>.994)?1:0;   // fly-up to the final map plays on a clock (~2.6s), not on scroll
+      /* 연출 길이 2.6s -> 2.0s */
+      FP.foL=Math.max(0,Math.min(1,(FP.foL||0)+(tg?1:-1)*dt/2.0));const x=FP.foL;return x*x*x*(x*(x*6-15)+10)})(), k=k0*(1-fo); FP.kw=k; FP.fo=fo;
   const s=FP.s, here=fpAt(s), eye=[here[0],here[1],here[2]+FP_EYE];
   let tgt=fpAt(s+46); tgt=[tgt[0],tgt[1],here[2]+FP_EYE-1.5];
   // turn toward the product at each stop, and toward the stage at the end
