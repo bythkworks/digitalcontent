@@ -1,6 +1,6 @@
 # Knoble | 노블 — Product 01 페이지
 
-College Festival 2031 · 제품 01 소개 페이지
+College Festival 2030 · 제품 01 소개 페이지
 
 ## 여는 법
 `index.html`을 더블클릭해서 브라우저(Chrome / Edge / Safari 최신 버전)로 열면 돼요.

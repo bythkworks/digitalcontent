@@ -1,4 +1,4 @@
-// College Festival 2031 — real product models (GLB) on the map + their flight in.
+// College Festival 2030 — real product models (GLB) on the map + their flight in.
 // Bundled with three.js so it runs offline (file://) with no network.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

@@ -105,7 +105,7 @@ function prodTile(kind,bg){return `<svg viewBox="0 0 600 600" preserveAspectRati
 
 /* ======================= DATA ======================= */
 const CHAPTERS=[
-  {k:'CH.01',t:'AI가 공간으로 들어옵니다',d:'2031년, 소형 MCU가 탑재된 AI는 개인 기기와 일상 공간 곳곳에서 작동하기 시작했습니다.',m:'orb',pal:'dusk'},
+  {k:'CH.01',t:'AI가 공간으로 들어옵니다',d:'2030년, 소형 MCU가 탑재된 AI는 개인 기기와 일상 공간 곳곳에서 작동하기 시작했습니다.',m:'orb',pal:'dusk'},
   {k:'CH.02',t:'공간이 상황을 읽습니다',d:'벤치와 조명, 길과 무대가 스스로 주변의 소리와 붐빔을 느끼고 지금의 분위기를 이해합니다.',m:'waves',pal:'day'},
   {k:'CH.03',t:'AI가 나를 이해합니다',d:'AI는 나의 취향과 컨디션을 기억해, 필요한 순간에만 조용히 말을 겁니다.',m:'person',pal:'lav'},
   {k:'CH.04',t:'일상을 함께 만들어 갑니다',d:'개인과 공간, 운영자가 연결되어 모두에게 조금 더 편안한 하루를 함께 만들어 갑니다.',m:'network',pal:'peach'},
@@ -141,7 +141,7 @@ const title='College Festival ';
 const h1=$('#heroTitle');
 let ci=0;
 h1.innerHTML=[...title].map(c=>c===' '?' ':`<span class="ch" style="animation-delay:${(.15+ci++*.035).toFixed(3)}s">${c}</span>`).join('')+
-  `<span class="ch grad-text" style="animation-delay:${(.15+ci*.035+.08).toFixed(3)}s">2031</span>`;
+  `<span class="ch grad-text" style="animation-delay:${(.15+ci*.035+.08).toFixed(3)}s">2030</span>`;
 h1.querySelectorAll('.ch').forEach(s=>s.setAttribute('aria-hidden','true'));
 
 

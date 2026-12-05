@@ -1,6 +1,6 @@
-# College Festival 2031
+# College Festival 2030
 
-AI와 함께하는 2031년 대학 축제를 스크롤 인터랙션으로 보여주는 웹 페이지입니다.
+AI와 함께하는 2030년 대학 축제를 스크롤 인터랙션으로 보여주는 웹 페이지입니다.
 MCUAI가 축제 공간에서 상황을 감지하고, 판단하고, 대응하는 과정을 장면 중심으로 전달합니다.
 
 ![인트로](docs/preview-intro.jpg)
@@ -24,7 +24,7 @@ MCUAI가 축제 공간에서 상황을 감지하고, 판단하고, 대응하는 
 ## 폴더 구조
 
 ```
-college-festival-2031/
+college-festival-2030/
 ├─ index.html            페이지 마크업
 ├─ assets/
 │  ├─ css/style.css      전체 스타일
