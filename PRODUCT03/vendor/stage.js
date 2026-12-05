@@ -28,6 +28,7 @@ void main(){vec4 s=vec4(0.);float w[5];w[0]=.227027;w[1]=.1945946;w[2]=.1216216;
 s+=texture2D(tDiffuse,vUv)*w[0];for(int i=1;i<5;i++){s+=texture2D(tDiffuse,vUv+dir*float(i))*w[i];s+=texture2D(tDiffuse,vUv-dir*float(i))*w[i];}gl_FragColor=s;}`;
 
 export async function createStage(canvas, url, opts = {}) {
+  url = await url;
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opts.still});
   renderer.setPixelRatio(opts.pixelRatio || Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -172,6 +173,7 @@ export async function createStage(canvas, url, opts = {}) {
 
 // R7: independent product viewer; a single camera writer, fitted from actual world bounds.
 export async function createProductViewer(canvas,url,opts={}) {
+  url = await url;
  const s=await createStage(canvas,url,{...opts,still:true,yaw:0,az:-37,el:-14,dist:8,fov:30});
  const {camera,model,pivot,renderer,target}=s; pivot.rotation.y=0; pivot.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(model), center=box.getCenter(new THREE.Vector3()); target.copy(center);

@@ -76,4 +76,5 @@ python3 -m http.server 8000
 
 - **PRODUCT01 · KNOBLE** — `PRODUCT01/` 폴더에 포함되어 있습니다. 지도에서 1번 제품(KNOBLE)을 누르면 같은 창에서 `PRODUCT01/index.html`로 이동하고, 제품 페이지 상단 `← FESTIVAL MAP`으로 돌아옵니다. 이 폴더도 외부 연결 없이 동작합니다(three.js·Lenis·폰트·영상·3D 모델 포함).
 - **PRODUCT03 · WAYVE** — `PRODUCT03/` 폴더에 포함(objectroom/DigitalContent 저장소의 PRODUCT03을 가져옴). 지도에서 3번 제품을 누르면 같은 창에서 이동하고, 외부 연결 없이 동작합니다(3D 모델 내장).
-- PATH GUARD(2번)는 아직 연결하지 않았고, 클릭해도 다른 페이지로 이동하지 않습니다.
+- **PRODUCT02 · PATH GUARD** — `PRODUCT02/` 폴더에 포함. 지도에서 2번 제품을 누르면 같은 창에서 이동합니다.
+- 각 제품 페이지의 돌아가기 버튼은 `../index.html#product-N`으로 연결되어, 조 페이지 지도에서 해당 제품 위치로 바로 돌아옵니다. PATH GUARD 하단의 '다음 제품'은 WAYVE로 이어집니다.

@@ -6,15 +6,15 @@
 
 ## 실행
 
-팀 사이트와 함께 확인하려면 기존 팀 사이트의 `dist/`에서 `python -m http.server 8000`을 실행한 뒤 브라우저에서 `http://localhost:8000/PRODUCT03/`를 엽니다. 개인 페이지만 확인하려면 이 폴더 상위에서 같은 명령을 실행합니다. 정적 파일 서버 위에서 실행해야 하며(ES 모듈 `import`를 사용), `index.html`을 더블클릭해 `file://`로 바로 열면 모듈 로드가 막혀 동작하지 않습니다.
+`index.html`을 더블클릭해 바로 열어도 동작합니다. 스크립트는 `js/app.bundle.js` 한 파일(일반 스크립트)로 묶여 있고, `file://`에서는 3D 모델을 `assets/models/wayve-web.glb.js`에서 불러옵니다. 로컬 서버(`python -m http.server 8000`)나 GitHub Pages에서는 `wayve-web.glb`를 그대로 불러옵니다.
 
-제품 보기 섹션에서 WebGL이 지원되는 브라우저는 3D 모델을 드래그/터치로 회전해 볼 수 있고, 로딩 중이거나 WebGL을 사용할 수 없으면 스튜디오 이미지로 대체됩니다.
+스크립트를 고친 뒤에는 번들을 다시 만들어야 합니다: `npx esbuild js/main.js --bundle --format=iife --minify --target=es2020 --outfile=js/app.bundle.js`
 
 ## 폴더 구조
 
 - `index.html` — 페이지 전체(섹션 마크업 + 인라인 스타일)
 - `assets/` — 이미지(`product/`, `crowd/`, `posters/`), 영상(`video/`), 3D 모델(`models/`)
-- `js/` — 페이지 전용 스크립트(`main.js`, `isometric.js`)
+- `js/` — 페이지 전용 스크립트 원본(`main.js`, `isometric.js`)과 실제로 불러오는 번들(`app.bundle.js`)
 - `vendor/` — Three.js 및 관련 라이브러리(GLTFLoader, OrbitControls 등)
 
 이전 빌드(단일 HTML에 모든 에셋을 base64로 내장한 프리뷰본)와 달리, 실제 배포본은 에셋을 실제 파일로 분리해 git diff와 브라우저 캐싱에 유리하도록 구성했습니다. 동작 방식(지연 로딩, 자동재생/일시정지, 3D 뷰어 등)은 동일합니다.
