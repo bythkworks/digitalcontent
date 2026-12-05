@@ -852,3 +852,15 @@ body:has(.nav.hide) .sprail{opacity:0;pointer-events:none}.sprail{transition:opa
 img.logo-mark{width:26px;height:26px;border-radius:0;background:none;box-shadow:none;object-fit:contain;display:block}
 .logo:hover img.logo-mark{transform:rotate(-8deg) scale(1.06)}
 @media (max-width:760px){img.logo-mark{width:22px;height:22px}}
+/* free-mode hints */
+.padhint{position:absolute;left:50%;top:clamp(84px,15vh,150px);transform:translate(-50%,8px);z-index:6;display:flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:99px;font-size:15px;font-weight:700;color:#3d3a52;opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(138,127,247,.22);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.padhint::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,#9CC8E2,#B8B6E5,#E8B0DD,#F8CAA7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.padhint i{font-style:normal;background:linear-gradient(120deg,#78AFD6,#9B95E2,#D18DC6);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:16px}
+.padhint.on{opacity:1;transform:translate(-50%,0);animation:phBob 2.6s ease-in-out .6s infinite}
+@keyframes phBob{50%{transform:translate(-50%,-5px)}}
+@media (max-width:760px){.padhint{font-size:13px;top:76px}}
+@media (min-width:761px){.padhint{left:auto;right:max(5vw,calc(50% - 560px));top:30vh;transform:translate(0,8px)}.padhint.on{transform:none;animation-name:phBob2}}
+@keyframes phBob2{50%{transform:translateY(-5px)}}
+.stage:has(.vtools.on):has(.sughint.on) #structLines{bottom:calc(15vh + 92px)}
