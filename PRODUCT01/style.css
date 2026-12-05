@@ -864,3 +864,10 @@ img.logo-mark{width:26px;height:26px;border-radius:0;background:none;box-shadow:
 @media (min-width:761px){.padhint{left:auto;right:max(5vw,calc(50% - 560px));top:30vh;transform:translate(0,8px)}.padhint.on{transform:none;animation-name:phBob2}}
 @keyframes phBob2{50%{transform:translateY(-5px)}}
 .stage:has(.vtools.on):has(.sughint.on) #structLines{bottom:calc(15vh + 92px)}
+
+/* Mobile touch targets (visual size unchanged; desktop unaffected) */
+@media (max-width:800px){
+  .rail button{position:relative}
+  .rail button::after{content:"";position:absolute;inset:-6px -18px}
+  .nav li.to-project a.back{padding:8px 13px;margin:-8px -13px}
+}

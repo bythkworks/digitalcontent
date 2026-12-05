@@ -1376,3 +1376,8 @@ body:has(#detail.open) .snd,body:has(#detail.open) .day-clock{opacity:0;pointer-
 @media (prefers-reduced-motion:reduce){
   .pj-maphead span,.pj-maphead em,.pj-maphead b{transition-duration:.01ms;filter:none;transform:none}
 }
+
+/* Mobile touch targets (visual size unchanged; desktop unaffected) */
+@media (max-width:800px){
+  .nav li.has-dd>a{padding-block:10px;margin-block:-10px}
+}
