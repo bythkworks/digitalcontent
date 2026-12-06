@@ -1,0 +1,87 @@
+/* WAYVE — mobile mode (screens up to 800px).
+   Loaded with media="(max-width:800px)" and every rule is scoped to html.m,
+   which the script sets only on phones at load. Desktop never applies this file.
+   Idea: no pinned, scroll-scrubbed scenes on phones. Media first, text below it,
+   text never fades away, infographics play by themselves when on screen. */
+
+html.m{--m-gutter:20px;--m-gap:72px;scroll-behavior:auto}
+html.m body{-webkit-text-size-adjust:100%}
+
+/* ---------- 1. Unpin every scroll scene ---------- */
+html.m .scroll-scene{height:auto!important}
+html.m .pinned{position:relative!important;top:auto!important;height:auto!important;min-height:0!important}
+html.m .scroll-scene+.scroll-scene,html.m .scroll-scene{margin-block:0}
+
+/* ---------- 2. Entry / crowded: two stacked video cards, text under each ---------- */
+html.m .intro-story{padding:var(--m-gap) var(--m-gutter) 0;background:#fff}
+html.m .intro-pin{display:grid!important;grid-template-columns:1fr;gap:14px;aspect-ratio:auto!important;min-height:0!important;background:none!important;overflow:visible!important;isolation:auto}
+html.m .intro-clip{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% center;border-radius:22px;background:#19161e;opacity:1!important;visibility:visible!important}
+html.m .intro-entry{order:1}
+html.m .entry-copy{order:2}
+html.m .intro-crowded{order:3;margin-top:44px}
+html.m .problem-copy{order:4}
+html.m .intro-copy{position:static!important;display:block!important;padding:6px 2px 0!important;background:none!important;color:#22222a!important;opacity:1!important;visibility:visible!important;pointer-events:auto}
+html.m .intro-copy h2{font-size:clamp(26px,7.4vw,34px)!important;line-height:1.28}
+html.m .intro-line>span{opacity:1!important;transform:none!important}
+html.m .intro-context{opacity:1!important;color:#7954ac;margin-bottom:8px}
+
+/* ---------- 3. Big statements: always visible ---------- */
+html.m .impact-pin{padding:var(--m-gap) var(--m-gutter)!important}
+html.m .impact-pin .impact>*{opacity:1!important;transform:none!important;clip-path:none!important}
+html.m .impact-pin .impact p{font-size:clamp(21px,6vw,28px)}
+
+/* ---------- 4. Three-step copy (#safe): stacked, no swapping ---------- */
+html.m .seq-stage{padding:var(--m-gap) var(--m-gutter)!important;display:block!important;text-align:left}
+html.m .seq-copy{display:flex!important;flex-direction:column;gap:18px}
+html.m .seq-copy>*{grid-area:auto!important;position:static!important;opacity:1!important;transform:none!important;margin:0!important}
+html.m .seq-copy p{font-size:clamp(22px,6.4vw,30px);font-weight:700;color:#55535f}
+html.m .seq-copy strong{font-size:clamp(30px,8.6vw,40px);line-height:1.25}
+
+/* ---------- 5. Infographics: normal flow + autoplay bar ---------- */
+html.m .iso-sticky{padding:var(--m-gap) var(--m-gutter) 0!important;gap:14px}
+html.m .iso-sticky .section-head{min-height:0!important}
+html.m .iso-sticky .section-head h2{font-size:clamp(27px,7.6vw,34px)!important;min-height:2.5em}
+html.m .iso-graphic{height:auto!important;aspect-ratio:1000/520;flex:none!important}
+html.m .iso-caption{font-size:17px;min-height:0}
+html.m .m-auto{display:flex;align-items:center;gap:12px;margin:2px 0 0}
+html.m .m-bar{flex:1;height:3px;border-radius:3px;background:#ece8f2;overflow:hidden}
+html.m .m-bar i{display:block;height:100%;background:#8a63c4;transform-origin:left;transform:scaleX(0)}
+html.m .m-replay{flex:none;min-height:40px;padding:0 14px;border:1px solid #ddd6e8;border-radius:999px;background:#fff;color:#5d4a7c;font:600 14px/1 inherit;font-family:inherit}
+
+/* ---------- 6. Dial: plain layout, text above the product ---------- */
+html.m .dial-pinned{padding:var(--m-gap) var(--m-gutter) 0!important}
+html.m .dial-intro{display:none!important}
+html.m #request .macro-copy{opacity:1!important;transform:none!important}
+html.m .dial-stage{height:min(92vw,440px)!important}
+
+/* ---------- 7. Direction: dot animates by itself, copy readable from the start ---------- */
+html.m .direction{padding:var(--m-gap) var(--m-gutter) 0!important}
+html.m .direction-scroll .macro-copy{opacity:1!important;transform:none!important}
+html.m #direction .m-auto{margin-top:8px}
+
+/* ---------- 8. Exit video: card + text below ---------- */
+html.m .exit-pinned{display:block!important;height:auto!important;padding:var(--m-gap) var(--m-gutter) 0;background:#fff;overflow:visible}
+html.m .exit-pinned video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#19161e}
+html.m .exit-copy{position:static!important;opacity:1!important;color:#22222a!important;text-shadow:none!important;margin:16px 2px 0!important}
+html.m .exit-copy h2{font-size:clamp(26px,7.4vw,34px)}
+
+/* ---------- 9. Cinematic video sections: text under the video ---------- */
+html.m .full-cinematic{margin:var(--m-gap) 0 0;padding:0 var(--m-gutter)}
+html.m .full-cinematic .cine-media,html.m .short-video.full-cinematic .cine-media{height:auto!important;aspect-ratio:auto!important;border-radius:0;background:none;overflow:visible}
+html.m .full-cinematic .cine-media video{height:auto!important;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#19161e}
+html.m .full-cinematic .cine-copy,html.m #spacing .cine-copy{position:static!important;inset:auto!important;max-width:none!important;padding:16px 2px 0!important;background:none!important;color:#22222a!important;text-shadow:none!important}
+html.m .full-cinematic .cine-copy h2,html.m #spacing .cine-copy h2{font-size:clamp(26px,7.4vw,34px)!important;max-width:none}
+html.m .full-cinematic .cine-kicker{color:#7954ac}
+
+/* ---------- 10. Readable body text, consistent rhythm ---------- */
+html.m .macro-copy p:not(.kicker):not(.callout),
+html.m .cine-copy p:not(.cine-kicker),
+html.m .section-head p:not(.kicker),
+html.m .card p,html.m details p{font-size:16.5px!important;line-height:1.62}
+html.m .kicker,html.m .cine-kicker{font-size:14px}
+html.m h2{text-wrap:balance}
+
+/* ---------- 11. Notch / home-bar safe areas ---------- */
+html.m .site-header{padding-top:env(safe-area-inset-top)}
+html.m .footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+html.m .back-to-top{bottom:calc(16px + env(safe-area-inset-bottom))}
